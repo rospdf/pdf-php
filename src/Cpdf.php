@@ -2232,7 +2232,7 @@ class Cpdf
                 // also set the differences here, note that this means that these will take effect only the
                 // first time that a font is selected, else they are ignored
                 if (isset($options['differences'])) {
-                    $font['differences'] = $options['differences'];
+                    $this->fonts[$fontName]['differences'] = $options['differences'];
                 }
             }
         }
