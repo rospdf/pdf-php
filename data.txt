@@ -29,14 +29,8 @@ Note that this document was generated using the demo script 'readme.php' which c
 
 1<Changelog>
 
-3<0.12.65>
-- Fix PHP 8.1 conversion from float deprecation #168
-
-3<0.12.64>
-- Compatibility with PHP 8.1 #164
-
 3<0.12.63>
-- Fix notice with PHP 7.4 #146
+- Merged PR #146
 
 3<0.12.62>
 - Fixed repeating background image when using ezColumnsStart
@@ -50,11 +44,17 @@ Note that this document was generated using the demo script 'readme.php' which c
 - Slighty improved *.afm font loading for compatibility reason
 
 3<0.12.58>
+
 - Recovered $test option in addText() method #128
 - Fixed broken PDF 1.3 standard when using callbacks
 - Proper calculate full justification on last line
 
-Please refer to <c:alink:https://github.com/rospdf/pdf-php/releases>https://github.com/rospdf/pdf-php/releases</c:alink> for all previous changes
+3<0.12.57>
+
+- Fixed issue #134
+- Set automated full justification to 90 %
+
+Please refer to https://github.com/rospdf/pdf-php/releases for all previous changes
 
 #NP
 
@@ -86,7 +86,7 @@ Valid values for paper are listed below, a two or four member array can also be 
 Starting ezpdf with the code below will create an a4 portrait document.
 
 <b>$paper</b> The valid values for the paper (thanks to the work of Nicola Asuni) are:
-'4A0', '2A0', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6' , 'A7', 'A8', 'A9', 'A10', 'B0', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'C0', 'C1', 'C2' , 'C3', 'C4' , 'C5', 'C6', 'C7', 'C8', 'C9', 'C10' , 'RA0', 'RA1', 'RA2', 'RA3', 'RA4', 'SRA0', 'SRA1', 'SRA2', 'SRA3', 'SRA4', 'LETTER', 'LEGAL', 'EXECUTIVE', 'FOLIO'
+'4A0', '2A0', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6' , 'A7', 'A8', 'A9', 'A10', 'B0', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'C0', 'C1', 'C2' , 'C3', 'C4' , 'C5', 'C6', 'C7', 'C8', 'C9', 'C10' , 'RA0', 'RA1', 'RA2', 'RA3', 'RA4', 'SRA0', 'SRA1', 'SRA2', 'SRA3', 'SRA4', 'LETTER', 'LEGAL', 'EXECUTIVE', 'FOLIO', 'ETQ51X25'
 
 <b>$orientation</b> 'portrait' and 'landscape' can be used
 
@@ -915,7 +915,7 @@ x,y are the position of the lower left corner of the image, and w,h are the widt
 
 2<addPngFromFile> (imgFileName,x,y,w,[h],[angle=0])
 
-Similar to <i>addJpegFromFile</i>, but for PNG images.
+Similar to <i>addJepgFromFile</i>, but for PNG images.
 
 2<output> ([debug=0]) = a
 
